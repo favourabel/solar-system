@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+     <div style="background-image: url(Assets/stars.jpg);" class="flex-col md:flex-row">
+
+    <p class="text-center text-[30px] text-white pt-[70px]">Calculate a weight of an object on a planet</p> 
+
+ <div class=" text-center mt-[20px]">
+    <input type="text" placeholder="mass in kilogram" class="p-[10px] bg-white mb-[40px] text-grey-500 rounded-[7px]" id="kilogram">
+
+    <input type="text" placeholder="Input planet" class="p-[10px] bg-white m-[10px] text-grey-500 rounded-[7px]" id="planet"> 
+
+    <button class="bg-green-500 text-white p-[7px_15px] rounded-[8px] mb-[10%]" onclick="calculateweight()">calculate weight</button>
+ </div>
+
+  <div class="flex">
+
+      <div class="hidden">
+        <img src="Assets/mercury.jpg" class="w-[320px]">
+        <img src="Assets/venus.jpg" class="w-[320px]">
+        <img src="Assets/earth.jpg" class="w-[320px]">
+        <img src="Assets/mars.jpg" class="w-[320px]">
+        <img src="Assets/jupiter.jpg" class="w-[320px]">
+        <img src="Assets/saturn.jpg" class="w-[320px]">
+        <img src="Assets/uranus.jpg" class="w-[320px]">
+        <img src="Assets/neptune.jpg" class="w-[320px]">
+        <img src="Assets/pluto.jpg" class="w-[320px]">
+    </div>
+
+    <div class="text-[23px] font-bold ml-[10%] text-white" id="result"></div>
+
+</div>
+
+</div>
+</body>
+ <script>
+
+  function calculateweight() {
+
+const kilogram = Number(document.getElementById('kilogram').value);
+let planet = document.getElementById('planet').value.toLowerCase();
+let result = document.getElementById('result');
+
+let image = '';
+
+
+if (kilogram === '' || planet === '') {
+    result.classList.remove('hidden');
+    result.innerHTML = 'Please input mass and planet';
+    return;
+}
+
+if (planet === 'mercury') {
+    gravity = 3.7;
+    image = 'Assets/mercury.jpg';
+}
+
+else if (planet === 'venus') {
+    gravity = 8.87;
+    image = 'Assets/venus.jpg';
+}
+
+else if (planet === 'earth') {
+    gravity = 9.8;
+    image = 'Assets/earth.jpg';
+}
+
+else if (planet === 'mars') {
+    gravity = 3.71;
+    image = 'Assets/mars.jpg';
+}
+
+else if (planet === 'jupiter') {
+    gravity = 24.79;
+    image = 'Assets/jupiter.jpg';
+}
+
+else if (planet === 'saturn') {
+    gravity = 10.44;
+    image = 'Assets/saturn.jpg';
+}
+
+else if (planet === 'uranus') {
+    gravity = 8.69;
+    image = 'Assets/uranus.jpg';
+}
+
+else if (planet === 'neptune') {
+    gravity = 11.15;
+    image = 'Assets/neptune.jpg';
+}
+
+else if (planet === 'pluto') {
+    gravity = 0.62;
+    image = 'Assets/pluto.jpg';
+}
+
+else {
+    result.classList.remove('hidden');
+    result.innerHTML = 'Planet not found';
+    return;
+}
+
+const weight = (kilogram * gravity).toFixed(2);
+
+
+result.innerHTML = `
+    <div class="flex-col md:flex-row flex gap-[30px]">
+        <img src="${image}" class="rounded-lg w-[320px]">  
+        <p class="text-[23px] font-bold mb-3 mt-[17%]">
+            Your weight on ${planet} is ${gravity}
+        </p>
+    </div>
+`;
+
+}
+
+ 
+ </script>
+ 
+</html>
+   
